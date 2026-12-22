@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Design tokens: every section should use these, not one-off values */
+@theme {
+  --color-brand: #ff5a03;
+  --color-brand-hover: #ff7a14;
+  --color-brand-soft: #ffe5d6;
+  --color-ink: #1f1a19;
+  --color-muted: #625a58;
+  --color-surface: #f7f5f4;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.7;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Flowing orange from the reference: use className="bg-silk" */
+@utility bg-silk {
+  background-color: #ff5a03;
+  background-image:
+    radial-gradient(70% 55% at 8% 25%, #d63303 0%, transparent 100%),
+    radial-gradient(45% 55% at 82% 85%, #d63303 0%, transparent 100%),
+    radial-gradient(60% 60% at 100% 20%, #ff8503 0%, transparent 100%),
+    linear-gradient(162deg, transparent 38%, #ff8503 52%, transparent 64%),
+    radial-gradient(60% 60% at 15% 100%, #ff8503 0%, transparent 100%);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }

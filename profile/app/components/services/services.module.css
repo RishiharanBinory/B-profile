@@ -1,0 +1,24 @@
+/* One shared easing and only transform, opacity and stroke changes keep motion smooth */
+.scene * { --ease: cubic-bezier(0.4, 0, 0.2, 1); }
+.rise { animation: rise 7s var(--ease) infinite both; }
+.float { animation: float 6s ease-in-out infinite; }
+.draw { stroke-dasharray: 1; animation: draw 7s var(--ease) infinite both; }
+.grow { transform-box: fill-box; transform-origin: bottom; animation: grow 7s var(--ease) infinite both; }
+.cursor { animation: cursor 7s var(--ease) infinite both; }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 3s ease-out infinite both; }
+.orbit { transform-origin: 200px 110px; animation: orbit 14s linear infinite; }
+.travel { stroke-dasharray: 0.18 1; animation: travel 2.8s var(--ease) infinite both; }
+
+@keyframes rise { 0% { opacity: 0; transform: translateY(12px); } 14%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes float { 50% { transform: translateY(-7px); } }
+@keyframes draw { 0% { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } 40%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes grow { 0% { transform: scaleY(0); } 30%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes cursor { 0%, 15% { transform: translate(70px, 40px); } 50%, 80% { transform: none; } 100% { transform: translate(70px, 40px); } }
+@keyframes ring { from { opacity: 0.6; transform: scale(0.8); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes travel { from { stroke-dashoffset: 0.18; } to { stroke-dashoffset: -1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .travel { display: none; }
+}

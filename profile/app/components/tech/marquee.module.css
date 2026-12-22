@@ -1,0 +1,14 @@
+/* soft fade at both edges */
+.marquee { mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); }
+
+.track { animation: slide 45s linear infinite; }
+.reverse { animation-direction: reverse; }
+.marquee:hover .track { animation-play-state: paused; }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; width: 100%; }
+  .list { flex-wrap: wrap; justify-content: center; width: 100%; }
+  .copy, .reverse { display: none; }
+}

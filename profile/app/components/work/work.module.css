@@ -1,0 +1,15 @@
+/* lets the image measure the height of its frame (100cqh) */
+.screen { container-type: size; overflow: hidden; }
+
+.page { animation: scroll-page 36s ease-in-out infinite alternate; will-change: transform; }
+.screen:hover .page { animation-play-state: paused; }
+
+@keyframes scroll-page {
+  0%, 6% { transform: translateY(0); }
+  94%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen { overflow-y: auto; }
+  .page { animation: none; }
+}
