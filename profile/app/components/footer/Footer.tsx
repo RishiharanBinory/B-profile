@@ -15,7 +15,15 @@ const explore = [
 const heading = "text-small font-medium text-white/50";
 const link = "transition-colors hover:text-brand";
 
-export default function Footer() {
+// caching the year lets Next.js pre-build the page
+async function getYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export default async function Footer() {
+  const year = await getYear();
+
   return (
     <footer id="footer" className="relative isolate overflow-hidden bg-[#2a140d] pt-16 text-white">
       {/* brand accent line and a soft warm glow */}
@@ -77,7 +85,7 @@ export default function Footer() {
         </p>
 
         <div className="flex items-center justify-between gap-4 border-t border-white/10 py-8 text-small text-white/60">
-          <p>© {new Date().getFullYear()} {footer.brand}</p>
+          <p>© {year} {footer.brand}</p>
           <a href="#" className={`inline-flex items-center gap-2 ${link}`}>
             Back to top
             <LuArrowUp aria-hidden="true" className="size-4" />
