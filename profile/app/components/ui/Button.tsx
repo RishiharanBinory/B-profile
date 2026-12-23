@@ -5,7 +5,7 @@ type ButtonProps = {
 };
 
 const variants = {
-  primary: "bg-brand text-ink hover:bg-brand-hover",
+  primary: "bg-brand text-white hover:bg-brand-hover",
   outline: "border border-ink/20 text-ink hover:border-ink",
 };
 
