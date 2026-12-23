@@ -56,26 +56,34 @@ export default function Reviews() {
             >
               {reviews.items.map((person, i) => (
                 <article key={person.name} inert={i !== active} className="grid w-full shrink-0 gap-4 lg:grid-cols-[1fr_2fr]">
-                  {/* photo area: stays empty until an image path is added */}
-                  <div className="relative min-h-[24rem] overflow-hidden rounded-3xl bg-ink/10">
+                  {/* black-and-white cut-out on a warm studio backdrop */}
+                  <div className="relative isolate min-h-[28rem] overflow-hidden rounded-3xl bg-linear-to-b from-[#ff8a3d] via-brand to-[#9a2f00]">
+                    <div aria-hidden="true" className="absolute left-1/2 top-16 size-72 -translate-x-1/2 rounded-full bg-white/15" />
+                    <div aria-hidden="true" className="absolute left-1/2 top-4 size-96 -translate-x-1/2 rounded-full border border-white/25" />
                     {person.image && (
-                      <Image src={person.image} alt={person.name} fill draggable={false} sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-                    )}
-                    <div className="absolute inset-x-4 bottom-4 flex items-center gap-4 rounded-2xl bg-white p-4">
-                      <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-lead font-semibold">
-                        {person.name.charAt(0)}
-                      </span>
-                      <div>
-                        <p className="text-body font-semibold">{person.name}</p>
-                        <p className="text-small text-muted">{person.role}</p>
+                      <div className="absolute inset-x-0 bottom-0 top-6">
+                        <Image
+                          src={person.image}
+                          alt={person.name}
+                          fill
+                          draggable={false}
+                          sizes="(min-width: 1024px) 33vw, 100vw"
+                          className="object-cover object-top grayscale contrast-110"
+                        />
                       </div>
+                    )}
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-ink/70 to-transparent" />
+                    <div className="absolute bottom-4 left-4 rounded-2xl border border-white/20 bg-ink/40 px-4 py-2 text-white backdrop-blur-md">
+                      <p className="text-body font-semibold">{person.name}</p>
+                      <p className="text-small text-white/80">{person.role}</p>
                     </div>
                   </div>
 
-                  <div className="relative isolate flex flex-col justify-center gap-8 overflow-hidden rounded-3xl bg-[#9a2f00] p-8 text-white lg:p-12">
-                    <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 size-80 rounded-full border-[3rem] border-white/5" />
-                    <span aria-hidden="true" className="h-12 text-[6rem] font-bold leading-none">“</span>
-                    <blockquote className="max-w-3xl text-lead">{person.quote}</blockquote>
+                  <div className="relative isolate flex flex-col justify-center gap-8 overflow-hidden rounded-3xl border border-ink/10 bg-surface p-8 lg:p-16">
+                    <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 size-80 rounded-full border-[3rem] border-brand/5" />
+                    <span aria-hidden="true" className="h-12 font-serif text-[6rem] leading-none text-brand">“</span>
+                    <blockquote className="max-w-2xl text-lead font-medium text-pretty">{person.quote}</blockquote>
+                    <span aria-hidden="true" className="h-1 w-12 rounded-full bg-brand" />
                   </div>
                 </article>
               ))}
