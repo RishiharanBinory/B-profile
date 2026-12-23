@@ -53,11 +53,11 @@ export default async function Footer() {
 
           <div>
             <h2 className={heading}>Get in touch</h2>
-            <dl className="mt-4 flex flex-col gap-2 text-body">
+            <dl className="mt-4 flex flex-col gap-4 text-body">
               {footer.contact.map((item) => (
-                <div key={item.label} className="flex flex-wrap gap-x-2">
-                  <dt className="text-white/50">{item.label}</dt>
-                  <dd className="break-words">
+                <div key={item.label}>
+                  <dt className="text-small text-white/50">{item.label}</dt>
+                  <dd className="mt-1 text-balance wrap-break-word">
                     {item.href ? <a href={item.href} className={link}>{item.value}</a> : item.value}
                   </dd>
                 </div>
@@ -70,7 +70,7 @@ export default async function Footer() {
             <ul className="mt-4 flex flex-col gap-2 text-body">
               {footer.social.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className={`inline-flex items-center gap-2 ${link}`}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 ${link}`}>
                     {item.label}
                     <LuArrowUpRight aria-hidden="true" className="size-4" />
                   </a>
@@ -84,8 +84,10 @@ export default async function Footer() {
           {footer.brand}
         </p>
 
-        <div className="flex items-center justify-between gap-4 border-t border-white/10 py-8 text-small text-white/60">
-          <p>© {year} {footer.brand}</p>
+        <div className="flex flex-col items-start gap-4 border-t border-white/10 py-8 md:flex-row md:items-center md:justify-between text-small text-white/60">
+          <p>
+            © {year} {footer.legal.join(" · ")}
+          </p>
           <a href="#" className={`inline-flex items-center gap-2 ${link}`}>
             Back to top
             <LuArrowUp aria-hidden="true" className="size-4" />

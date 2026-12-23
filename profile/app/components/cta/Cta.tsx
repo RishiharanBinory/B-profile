@@ -1,6 +1,8 @@
 import { LuArrowUpRight } from "react-icons/lu";
 import Container from "../ui/Container";
 import { cta } from "../content/contact";
+import AuditForm from "../cta/AuditForm";
+import EnquiryForm from "./EnquiryForm";
 
 const pill = "group inline-flex h-14 items-center justify-center gap-2 rounded-full px-8 text-body font-semibold transition-colors";
 const arrow = "size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
@@ -16,20 +18,16 @@ export default function Cta() {
           <div aria-hidden="true" className="absolute -bottom-32 -right-24 -z-10 size-[28rem] rounded-full border border-dashed border-white/30 motion-safe:animate-[spin_50s_linear_infinite_reverse]" />
 
           <div className="flex flex-col items-start gap-8 md:items-center">
-            <h2 className="max-w-3xl text-title font-medium text-balance">{cta.title}</h2>
+            <h2 className="max-w-3xl text-display font-semibold text-balance">{cta.title}</h2>
             <p className="max-w-xl text-lead font-medium text-balance">
               {cta.text[0]} {cta.text[1]}
             </p>
-            <a href={cta.primary.href} target="_blank" rel="noopener noreferrer" className={`${pill} bg-white text-ink hover:bg-brand-soft`}>
+            <div className="flex flex-col items-start gap-4 sm:flex-row md:justify-center">
+            <a href={cta.primary.href} target="_blank" rel="noopener noreferrer" className={`${pill} bg-white text-[#9a2f00] hover:bg-brand-soft`}>
               {cta.primary.label}
               <LuArrowUpRight aria-hidden="true" className={arrow} />
             </a>
-            <div className="flex flex-wrap gap-8 md:justify-center">
-              {cta.links.map((link) => (
-                <a key={link.label} href={link.href} className="text-body font-semibold underline underline-offset-8 decoration-white/40 hover:decoration-white">
-                  {link.label}
-                </a>
-              ))}
+              <EnquiryForm />
             </div>
           </div>
         </div>
@@ -45,10 +43,7 @@ export default function Cta() {
             <h3 className="text-title font-medium">{cta.audit.title}</h3>
             <p className="text-body text-muted">{cta.audit.text}</p>
           </div>
-          <a href={cta.audit.action.href} target="_blank" rel="noopener noreferrer" className={`${pill} shrink-0 self-start bg-brand text-ink hover:bg-brand-hover lg:self-center`}>
-            {cta.audit.action.label}
-            <LuArrowUpRight aria-hidden="true" className={arrow} />
-          </a>
+          <AuditForm className="shrink-0 self-start lg:self-center" />
         </div>
       </Container>
     </section>

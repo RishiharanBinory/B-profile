@@ -12,7 +12,7 @@ export default function Founders() {
         <div className="grid items-start gap-16 lg:grid-cols-2">
           {/* photo stays in view while the story scrolls past */}
           <div className="relative aspect-[79/97] overflow-hidden rounded-3xl bg-brand lg:sticky lg:top-24">
-            <Image src="/us.png" alt="Kokul and Rishi" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-bottom" />
+            <Image src="/we.jpeg" alt="Kokul and Rishi" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-bottom" />
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-ink/60 to-transparent" />
             <h2 className="absolute inset-x-0 top-0 max-w-xs p-8 text-title font-medium text-balance text-white">
               {founders.title}
@@ -43,7 +43,10 @@ export default function Founders() {
             <div className="grid gap-4 sm:grid-cols-2">
               {founders.match.map((text, i) => (
                 <div key={text} className="flex flex-col gap-4 rounded-3xl bg-brand-soft p-8">
-                  <p className="text-lead font-medium text-brand">{founders.people[i].name}</p>
+                  <p className="text-lead font-medium text-brand">
+                    {founders.people[i].name}{" "}
+                    <span className="text-small text-muted">({founders.people[i].role})</span>
+                  </p>
                   <p className="text-lead font-semibold text-ink">{text}</p>
                 </div>
               ))}
@@ -57,21 +60,6 @@ export default function Founders() {
               <p className="text-small font-semibold">{founders.promiseLabel}</p>
               <p className="text-lead font-medium text-balance">{founders.promise}</p>
             </div>
-
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {founders.people.map((person) => (
-                <li key={person.name} className="flex flex-col gap-4 rounded-3xl border-2 border-brand p-8">
-                  <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full bg-brand text-lead font-semibold text-ink">
-                    {person.name.charAt(0)}
-                  </span>
-                  <div>
-                    <p className="text-lead font-medium text-ink">{person.name}</p>
-                    <p className="text-small font-semibold text-brand">{person.role}</p>
-                  </div>
-                  <p className="text-small">{person.focus}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Container>
