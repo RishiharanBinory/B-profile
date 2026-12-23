@@ -11,7 +11,7 @@ export const hero = {
     author: "Navin, PrimeLeed",
   },
   highlights: [
-    "Strategy, story, design and code under one roof",
+    "Strategy, story, design and code",
     "Built from scratch",
     "Everything done in-house",
   ],
