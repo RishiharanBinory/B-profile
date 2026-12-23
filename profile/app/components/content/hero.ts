@@ -16,5 +16,5 @@ export const hero = {
     "Everything done in-house",
   ],
   // Files in /public. Order: left, top right, middle right, bottom right
-  images: ["/brizo.png","/primeleed.png", "/port.png", "/eligible.png", ],
+  images: ["/11.png","/6.png", "/4.png", "/8.png", ],
 };
