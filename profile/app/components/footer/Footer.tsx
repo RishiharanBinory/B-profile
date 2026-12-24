@@ -80,8 +80,11 @@ export default async function Footer() {
           </div>
         </div>
 
-        <p aria-hidden="true" className="mt-16 select-none bg-linear-to-b from-white/15 to-white/0 bg-clip-text text-center text-[18vw] font-bold leading-[0.8] tracking-tighter text-transparent xl:text-[16rem]">
-          {footer.brand}
+        {/* bottom padding keeps the tail of the y; the margin opens the gap between r and y */}
+        <p aria-hidden="true" className="mt-16 select-none bg-linear-to-b from-white/15 to-white/5 bg-clip-text pb-[0.2em] text-center text-[18vw] font-bold leading-[0.8] tracking-tighter text-transparent xl:text-[16rem]">
+          {footer.brand.slice(0, -2)}
+          <span className="mr-[0.04em]">{footer.brand.slice(-2, -1)}</span>
+          {footer.brand.slice(-1)}
         </p>
 
         <div className="flex flex-col items-start gap-4 border-t border-white/10 py-8 md:flex-row md:items-center md:justify-between text-small text-white/60">
